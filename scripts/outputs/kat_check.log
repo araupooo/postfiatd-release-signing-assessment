@@ -1,0 +1,39 @@
+kat_check: NIST known-answer tests (signatures)
+liboqs: vendor/liboqs @ 0.16.0 (5a1a854b0dc9f2141bdc771c555ee60c37950183)
+dilithium ref: vendor/dilithium @ d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+sphincsplus ref: vendor/sphincsplus @ bas/fips205 (ef36d20ff3588324ad69f844507b8217f008f35a)
+--- SIG ML-DSA-65 ---
+kat_sig ML-DSA-65 (single) sha256 = 7cb96242eac9907a55b5c84c202f0ebd552419c50b2e986dc2e28f07ecebf072
+kat_sig ML-DSA-65 (--all)  sha256 = 47e1ca6d4a45e9853e381954cf97206eca22993deade3cade45bd9d9457c93f9
+kats.json ML-DSA-65 single expected = 7cb96242eac9907a55b5c84c202f0ebd552419c50b2e986dc2e28f07ecebf072
+kats.json ML-DSA-65 all    expected = 47e1ca6d4a45e9853e381954cf97206eca22993deade3cade45bd9d9457c93f9
+PASS: liboqs ML-DSA-65 single KAT hash matches kats.json
+PASS: liboqs ML-DSA-65 --all KAT hash matches kats.json
+reference generator produced PQCsignKAT_Dilithium3.rsp
+reference PQCsignKAT_Dilithium3.rsp sha256 = 3c9427c9939788031cbaf2cdfa3e49c1e69ead5584516ad513567a4880fa64b6
+PASS: reference ML-DSA-65 count=0 block byte-identical to liboqs single KAT
+--- SIG ML-DSA-87 ---
+kat_sig ML-DSA-87 (single) sha256 = 4537905d2aabcf302fab2f242baed293459ecda7c230e6a67063b02c7e2840ed
+kat_sig ML-DSA-87 (--all)  sha256 = 12382114979d5b64436aebfe6db02d61c07859429233105e936752cb77cc585a
+kats.json ML-DSA-87 single expected = 4537905d2aabcf302fab2f242baed293459ecda7c230e6a67063b02c7e2840ed
+kats.json ML-DSA-87 all    expected = 12382114979d5b64436aebfe6db02d61c07859429233105e936752cb77cc585a
+PASS: liboqs ML-DSA-87 single KAT hash matches kats.json
+PASS: liboqs ML-DSA-87 --all KAT hash matches kats.json
+reference generator produced PQCsignKAT_Dilithium5.rsp
+reference PQCsignKAT_Dilithium5.rsp sha256 = 8f35a98d3672e89fe8b4d461ff62a145edfe972e515a9bccec248b7899b718ec
+PASS: reference ML-DSA-87 count=0 block byte-identical to liboqs single KAT
+--- SIG SLH-DSA-SHAKE-128s ---
+kat_slh SLH-DSA-SHAKE-128s (single) sha256 = 762daea18e5a23247330ebcc29b5b502ba9983df253f6d51a407bc095d18ead7
+kat_slh SLH-DSA-SHAKE-128s (--all)  sha256 = 20c055a560ef1d228c10c424a8d30982bc8bed1dff717c6ec8ebb87d013d6609
+note: liboqs 0.16.0 kats.json has no SLH-DSA-SHAKE-128s entry; no expected hash to compare (cross-implementation check below is the verification)
+reference generator produced PQCsignKAT_64.rsp
+reference PQCsignKAT_64.rsp sha256 = 777b5b84f9624ff34f38d51eb5e062c3f82d4c6828d878648dcf64241d8cb328
+PASS: reference SLH-DSA-SHAKE-128s count=0 block byte-identical to liboqs single KAT
+--- SIG SLH-DSA-SHAKE-256s ---
+kat_slh SLH-DSA-SHAKE-256s (single) sha256 = 7945956ed29b9829ca2c9b903250f0df3f4f7406cf6aeeb037c4ca5e8010cfe7
+kat_slh SLH-DSA-SHAKE-256s (--all)  sha256 = ec79c15dd53ce21ab780302e857a6508ccd89a3387c2c0f61635bd99e21dc2ad
+note: liboqs 0.16.0 kats.json has no SLH-DSA-SHAKE-256s entry; no expected hash to compare (cross-implementation check below is the verification)
+reference generator produced PQCsignKAT_128.rsp
+reference PQCsignKAT_128.rsp sha256 = 0a73b71d53e37fd766986aa599302325f03e601f41bba39c04b773e65824b4f2
+PASS: reference SLH-DSA-SHAKE-256s count=0 block byte-identical to liboqs single KAT
+kat_check: ALL CHECKS PASSED

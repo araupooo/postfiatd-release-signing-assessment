@@ -1,0 +1,36 @@
+implementation: liboqs 0.16.0
+commit: 5a1a854b0dc9f2141bdc771c555ee60c37950183
+message_len: 64
+parameter_set: ML-DSA-65
+iterations: keypair=200 sign=200 verify=500
+sizes_bytes: public_key=1952 secret_key=4032 signature=3309
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         200       56.955       59.982       57.417       70.075      153.119
+sign                            200       72.308      164.447      131.387      364.517      581.383
+verify                          500       57.647       59.812       57.927       68.092      144.747
+parameter_set: ML-DSA-87
+iterations: keypair=200 sign=200 verify=500
+sizes_bytes: public_key=2592 secret_key=4896 signature=4627
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         200       80.561       84.872       82.824       94.883      149.004
+sign                            200      102.283      205.213      161.958      427.672     1292.960
+verify                          500       82.434       86.359       82.834       96.244      228.042
+parameter_set: SLH-DSA-SHAKE-128s
+iterations: keypair=50 sign=50 verify=200
+sizes_bytes: public_key=32 secret_key=64 signature=7856
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50   145592.612   147211.387   146661.711   149811.894   155826.149
+sign                             50  1112905.203  1139906.058  1131649.648  1217179.297  1235906.862
+verify                          200     1019.961     1057.989     1031.999     1150.777     1529.776
+parameter_set: SLH-DSA-SHAKE-256s
+iterations: keypair=50 sign=50 verify=200
+sizes_bytes: public_key=64 secret_key=128 signature=29792
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50   140106.379   143343.153   142086.635   149250.721   172557.448
+sign                             50  1743597.946  1798698.826  1791408.406  1903090.308  1999823.626
+verify                          200     2415.194     2472.524     2460.253     2561.544     2853.842
+status: PASS

@@ -1,0 +1,237 @@
+run_all: run_id 20261212T000144Z-16613 started 2026-12-12T00:01:44Z
+run_all: verifying COMMITTED output bytes against the manifest (before any regeneration)
+kat_check.log: OK
+drill.log: OK
+drill-manifest-v1.json: OK
+drill-manifest-v2.json: OK
+sizes_table.txt: OK
+run_all: committed digests OK
+run_all: checking pinned vendor commits
+run_all: building harnesses (clean rebuild)
+[  0%] Built target xkcp_low_keccakp_1600_avx2
+[  1%] Built target xkcp_low_keccakp_1600times4_avx2
+[  1%] Built target sha3_avx512vl_low
+[  1%] Built target common
+[  1%] Built target kem_bike
+[  1%] Built target bike_l1
+[  2%] Built target bike_l3
+[  3%] Built target bike_l5
+[  3%] Built target frodokem_avx2
+[  4%] Built target frodokem
+[  4%] Built target ntruprime_sntrup761_openssh
+[  5%] Built target ntru_hps2048509_clean
+[  5%] Built target ntru_hps2048677_clean
+[  6%] Built target ntru_hps2048509_avx2
+[ 12%] Built target slh_dsa_c
+[ 13%] Built target ntru_hps4096821_clean
+[ 14%] Built target ntru_hps2048677_avx2
+[ 15%] Built target ntru_hps40961229_clean
+[ 16%] Built target ntru_hps4096821_avx2
+[ 17%] Built target ntru_hrss701_clean
+[ 18%] Built target ntru_hrss701_avx2
+[ 18%] Built target ntru_hrss1373_clean
+[ 19%] Built target classic_mceliece_348864_clean
+[ 20%] Built target classic_mceliece_348864_avx2
+[ 21%] Built target classic_mceliece_348864f_clean
+[ 22%] Built target classic_mceliece_460896_clean
+[ 23%] Built target classic_mceliece_348864f_avx2
+[ 23%] Built target classic_mceliece_460896f_clean
+[ 24%] Built target classic_mceliece_460896_avx2
+[ 25%] Built target classic_mceliece_460896f_avx2
+[ 25%] Built target classic_mceliece_6688128_clean
+[ 28%] Built target classic_mceliece_6688128f_clean
+[ 28%] Built target classic_mceliece_6688128_avx2
+[ 29%] Built target classic_mceliece_6960119_clean
+[ 30%] Built target classic_mceliece_6688128f_avx2
+[ 31%] Built target classic_mceliece_6960119f_clean
+[ 32%] Built target classic_mceliece_6960119_avx2
+[ 33%] Built target classic_mceliece_8192128_clean
+[ 34%] Built target classic_mceliece_6960119f_avx2
+[ 35%] Built target classic_mceliece_8192128f_clean
+[ 36%] Built target classic_mceliece_8192128_avx2
+[ 36%] Built target hqc_3_ref
+[ 37%] Built target hqc_1_ref
+[ 38%] Built target classic_mceliece_8192128f_avx2
+[ 39%] Built target hqc_5_ref
+[ 39%] Built target kyber_768_ref
+[ 39%] Built target kyber_512_avx2
+[ 40%] Built target kyber_768_avx2
+[ 40%] Built target kyber_512_ref
+[ 41%] Built target kyber_1024_ref
+[ 41%] Built target kyber_1024_avx2
+[ 42%] Built target ml_kem_512_ref
+[ 43%] Built target ml_kem_512_x86_64
+[ 43%] Built target ml_kem_768_ref
+[ 43%] Built target ml_kem_1024_ref
+[ 44%] Built target ml_kem_768_x86_64
+[ 44%] Built target ml_dsa_44_ref
+[ 45%] Built target ml_kem_1024_x86_64
+[ 45%] Built target ml_dsa_65_ref
+[ 46%] Built target ml_dsa_44_x86_64
+[ 47%] Built target ml_dsa_87_ref
+[ 48%] Built target ml_dsa_65_x86_64
+[ 49%] Built target falcon_512_clean
+[ 49%] Built target falcon_512_avx2
+[ 50%] Built target ml_dsa_87_x86_64
+[ 51%] Built target falcon_1024_clean
+[ 51%] Built target falcon_padded_512_clean
+[ 51%] Built target falcon_1024_avx2
+[ 52%] Built target falcon_padded_512_avx2
+[ 52%] Built target falcon_padded_1024_clean
+[ 52%] Built target mayo_1_opt
+[ 52%] Built target falcon_padded_1024_avx2
+[ 53%] Built target mayo_1_avx2
+[ 53%] Built target mayo_2_opt
+[ 53%] Built target mayo_2_avx2
+[ 53%] Built target mayo_3_opt
+[ 53%] Built target mayo_3_avx2
+[ 53%] Built target mayo_5_opt
+[ 54%] Built target mayo_5_avx2
+[ 55%] Built target cross_rsdp_128_balanced_clean
+[ 55%] Built target cross_rsdp_128_balanced_avx2
+[ 55%] Built target cross_rsdp_128_fast_clean
+[ 55%] Built target cross_rsdp_128_fast_avx2
+[ 56%] Built target cross_rsdp_128_small_clean
+[ 56%] Built target cross_rsdp_192_balanced_clean
+[ 56%] Built target cross_rsdp_128_small_avx2
+[ 56%] Built target cross_rsdp_192_balanced_avx2
+[ 57%] Built target cross_rsdp_192_fast_clean
+[ 57%] Built target cross_rsdp_192_fast_avx2
+[ 57%] Built target cross_rsdp_192_small_clean
+[ 57%] Built target cross_rsdp_192_small_avx2
+[ 58%] Built target cross_rsdp_256_balanced_clean
+[ 58%] Built target cross_rsdp_256_balanced_avx2
+[ 58%] Built target cross_rsdp_256_fast_clean
+[ 58%] Built target cross_rsdp_256_fast_avx2
+[ 59%] Built target cross_rsdp_256_small_clean
+[ 59%] Built target cross_rsdp_256_small_avx2
+[ 59%] Built target cross_rsdpg_128_balanced_clean
+[ 59%] Built target cross_rsdpg_128_balanced_avx2
+[ 59%] Built target cross_rsdpg_128_fast_avx2
+[ 59%] Built target cross_rsdpg_128_fast_clean
+[ 59%] Built target cross_rsdpg_128_small_clean
+[ 60%] Built target cross_rsdpg_128_small_avx2
+[ 60%] Built target cross_rsdpg_192_balanced_clean
+[ 60%] Built target cross_rsdpg_192_balanced_avx2
+[ 60%] Built target cross_rsdpg_192_fast_clean
+[ 61%] Built target cross_rsdpg_192_fast_avx2
+[ 61%] Built target cross_rsdpg_192_small_clean
+[ 61%] Built target cross_rsdpg_192_small_avx2
+[ 61%] Built target cross_rsdpg_256_balanced_clean
+[ 62%] Built target cross_rsdpg_256_balanced_avx2
+[ 62%] Built target cross_rsdpg_256_fast_clean
+[ 62%] Built target cross_rsdpg_256_fast_avx2
+[ 63%] Built target cross_rsdpg_256_small_avx2
+[ 63%] Built target cross_rsdpg_256_small_clean
+[ 63%] Built target uov_ov_Is_ref
+[ 64%] Built target uov_ov_Ip_ref
+[ 64%] Built target uov_ov_Ip_avx2
+[ 64%] Built target uov_ov_Is_avx2
+[ 65%] Built target uov_ov_III_ref
+[ 66%] Built target uov_ov_III_avx2
+[ 66%] Built target uov_ov_V_ref
+[ 67%] Built target uov_ov_V_avx2
+[ 67%] Built target uov_ov_Is_pkc_ref
+[ 68%] Built target uov_ov_Is_pkc_avx2
+[ 68%] Built target uov_ov_Ip_pkc_ref
+[ 69%] Built target uov_ov_III_pkc_ref
+[ 69%] Built target uov_ov_Ip_pkc_avx2
+[ 70%] Built target uov_ov_V_pkc_ref
+[ 70%] Built target uov_ov_III_pkc_avx2
+[ 70%] Built target uov_ov_Is_pkc_skc_ref
+[ 70%] Built target uov_ov_V_pkc_avx2
+[ 70%] Built target uov_ov_Ip_pkc_skc_ref
+[ 71%] Built target uov_ov_Is_pkc_skc_avx2
+[ 72%] Built target uov_ov_Ip_pkc_skc_avx2
+[ 71%] Built target uov_ov_III_pkc_skc_ref
+[ 73%] Built target uov_ov_III_pkc_skc_avx2
+[ 74%] Built target uov_ov_V_pkc_skc_ref
+[ 74%] Built target uov_ov_V_pkc_skc_avx2
+[ 74%] Built target snova_SNOVA_24_5_4_opt
+[ 74%] Built target snova_SNOVA_24_5_4_avx2
+[ 74%] Built target snova_SNOVA_24_5_4_SHAKE_avx2
+[ 74%] Built target snova_SNOVA_24_5_4_SHAKE_opt
+[ 75%] Built target snova_SNOVA_24_5_4_esk_opt
+[ 75%] Built target snova_SNOVA_24_5_4_esk_avx2
+[ 76%] Built target snova_SNOVA_24_5_4_SHAKE_esk_opt
+[ 76%] Built target snova_SNOVA_24_5_4_SHAKE_esk_avx2
+[ 76%] Built target snova_SNOVA_37_17_2_avx2
+[ 76%] Built target snova_SNOVA_37_17_2_opt
+[ 77%] Built target snova_SNOVA_25_8_3_opt
+[ 77%] Built target snova_SNOVA_25_8_3_avx2
+[ 78%] Built target snova_SNOVA_56_25_2_opt
+[ 78%] Built target snova_SNOVA_56_25_2_avx2
+[ 78%] Built target snova_SNOVA_49_11_3_opt
+[ 78%] Built target snova_SNOVA_49_11_3_avx2
+[ 78%] Built target snova_SNOVA_37_8_4_opt
+[ 79%] Built target snova_SNOVA_37_8_4_avx2
+[ 79%] Built target snova_SNOVA_24_5_5_opt
+[ 79%] Built target snova_SNOVA_24_5_5_avx2
+[ 79%] Built target snova_SNOVA_60_10_4_opt
+[ 79%] Built target snova_SNOVA_60_10_4_avx2
+[ 79%] Built target snova_SNOVA_29_6_5_opt
+[ 79%] Built target snova_SNOVA_29_6_5_avx2
+[ 80%] Built target mqom_mqom2_cat1_gf16_fast_r3_avx2
+[ 81%] Built target mqom_mqom2_cat1_gf16_fast_r3_default
+[ 81%] Built target mqom_mqom2_cat1_gf16_fast_r5_default
+[ 82%] Built target mqom_mqom2_cat1_gf16_fast_r5_avx2
+[ 83%] Built target mqom_mqom2_cat1_gf16_short_r3_default
+[ 84%] Built target mqom_mqom2_cat1_gf16_short_r3_avx2
+[ 85%] Built target mqom_mqom2_cat1_gf16_short_r5_avx2
+[ 86%] Built target mqom_mqom2_cat1_gf16_short_r5_default
+[ 87%] Built target mqom_mqom2_cat3_gf16_fast_r3_default
+[ 87%] Built target mqom_mqom2_cat3_gf16_fast_r3_avx2
+[ 88%] Built target mqom_mqom2_cat3_gf16_fast_r5_default
+[ 89%] Built target mqom_mqom2_cat3_gf16_fast_r5_avx2
+[ 89%] Built target mqom_mqom2_cat3_gf16_short_r3_default
+[ 90%] Built target mqom_mqom2_cat3_gf16_short_r3_avx2
+[ 91%] Built target mqom_mqom2_cat3_gf16_short_r5_default
+[ 92%] Built target mqom_mqom2_cat3_gf16_short_r5_avx2
+[ 93%] Built target mqom_mqom2_cat5_gf16_fast_r3_avx2
+[ 94%] Built target mqom_mqom2_cat5_gf16_fast_r3_default
+[ 95%] Built target mqom_mqom2_cat5_gf16_fast_r5_default
+[ 95%] Built target mqom_mqom2_cat5_gf16_fast_r5_avx2
+[ 96%] Built target mqom_mqom2_cat5_gf16_short_r3_avx2
+[ 96%] Built target mqom_mqom2_cat5_gf16_short_r5_default
+[ 97%] Built target mqom_mqom2_cat5_gf16_short_r3_default
+[ 98%] Built target mqom_mqom2_cat5_gf16_short_r5_avx2
+[ 98%] Built target internal
+[ 98%] Built target oqs-internal
+[ 98%] Built target oqs
+[ 98%] Built target test_sha3
+[ 98%] Built target speed_common
+[ 98%] Built target test_aes
+[ 98%] Built target test_hash
+[ 98%] Built target example_kem
+[ 98%] Built target kat_kem
+[ 98%] Built target test_kem_mem
+[ 99%] Built target test_kem
+[ 99%] Built target speed_kem
+[ 99%] Built target example_sig
+[100%] Built target kat_sig
+[100%] Built target example_sig_stfl
+[100%] Built target kat_sig_stfl
+[100%] Built target test_sig
+[100%] Built target test_sig_mem
+[100%] Built target speed_sig
+[100%] Built target test_sig_stfl
+[100%] Built target speed_sig_stfl
+[100%] Built target dump_alg_info
+[100%] Built target vectors_sig
+[100%] Built target vectors_kem
+run_all: reference benchmarks (ML-DSA)
+run_all: liboqs benchmarks
+run_all: NIST-style KAT checks
+run_all: key-compromise drill
+run_all: size comparison table
+run_all: verifying deterministic digests against checked-in SHA256SUMS
+kat_check.log: OK
+drill.log: OK
+drill-manifest-v1.json: OK
+drill-manifest-v2.json: OK
+sizes_table.txt: OK
+run_all: digests OK
+run_all: structural checks
+run_all: negative digest test (tampered output must fail)
+run_all: negative digest test OK (tampered log rejected)
+run_all: ALL HARNESSES PASSED

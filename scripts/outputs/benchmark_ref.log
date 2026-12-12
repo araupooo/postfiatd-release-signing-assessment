@@ -1,0 +1,48 @@
+=== ML-DSA-65 (pq-crystals/dilithium reference) ===
+implementation: pq-crystals/dilithium reference (DILITHIUM_MODE=3)
+parameter_set: ML-DSA-65
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+iterations: keypair=500 sign=500 verify=1000 message_len=64
+sizes_bytes: public_key=1952 secret_key=4032 signature=3309
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500      231.397      259.582      247.892      339.280      624.287
+sign                            500      355.684     1048.935      837.236     2478.039     6225.232
+verify                         1000      215.364      224.483      223.816      237.096      582.494
+status: PASS
+=== ML-DSA-87 (pq-crystals/dilithium reference) ===
+implementation: pq-crystals/dilithium reference (DILITHIUM_MODE=5)
+parameter_set: ML-DSA-87
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+iterations: keypair=500 sign=500 verify=1000 message_len=64
+sizes_bytes: public_key=2592 secret_key=4896 signature=4627
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         500      333.230      352.639      346.995      390.606     1041.292
+sign                            500      538.017     1101.062      940.606     2294.314     4377.169
+verify                         1000      349.635      380.897      362.319      437.517     4503.809
+status: PASS
+=== SLH-DSA-SHAKE-128s (sphincs/sphincsplus reference) ===
+implementation: sphincs/sphincsplus reference (PARAMS=sphincs-shake-128s)
+parameter_set: SLH-DSA-SHAKE-128s
+commit: ef36d20ff3588324ad69f844507b8217f008f35a
+iterations: keypair=50 sign=50 verify=200 message_len=64
+sizes_bytes: public_key=32 secret_key=64 signature=7856
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50   203914.836   219047.547   216505.957   246430.740   280743.873
+sign                             50  1573300.691  1635571.379  1632668.344  1684936.674  1699607.550
+verify                          200     1502.144     1761.771     1593.366     2445.740     2619.131
+status: PASS
+=== SLH-DSA-SHAKE-256s (sphincs/sphincsplus reference) ===
+implementation: sphincs/sphincsplus reference (PARAMS=sphincs-shake-256s)
+parameter_set: SLH-DSA-SHAKE-256s
+commit: ef36d20ff3588324ad69f844507b8217f008f35a
+iterations: keypair=50 sign=50 verify=200 message_len=64
+sizes_bytes: public_key=64 secret_key=128 signature=29792
+round_trip: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50   195913.067   215899.840   208600.413   265931.025   278541.028
+sign                             50  2388952.894  2459106.662  2446835.940  2547626.958  2804977.786
+verify                          200     3238.079     3575.776     3350.383     5247.355     5347.375
+status: PASS

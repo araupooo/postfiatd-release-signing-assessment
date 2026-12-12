@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2944,
+      "name": "postfiatd-1.0.9-linux-amd64.tar.gz",
+      "sha256": "a0b64b94ca4e98ab7b5f07e5a7282d3623065975394ae08df6d2b1a33736729d"
+    },
+    {
+      "bytes": 2944,
+      "name": "postfiatd-1.0.9-linux-arm64.tar.gz",
+      "sha256": "4f0434fa368d80637f9d81e507cb394804a9a3bae804579ccad0cf6b5283736f"
+    },
+    {
+      "bytes": 480,
+      "name": "postfiatd-1.0.9-manifest-checksums.txt",
+      "sha256": "ee84f0945fc513710e79eefaef48b0770970df0b1be595fb8e7ea6559b390ba2"
+    }
+  ],
+  "format": "postfiatd-release-manifest",
+  "prev_manifest_sha256": null,
+  "signer_key_id": "key-A",
+  "version": 1
+}

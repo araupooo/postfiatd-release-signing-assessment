@@ -1,0 +1,51 @@
+drill: postfiatd release-signing key-compromise drill
+drill: algorithm ML-DSA-65 (dilithium reference, deterministic)
+drill: keys are TEST keys with public fixed seeds, never production keys
+artifact: postfiatd-1.0.9-linux-amd64.tar.gz bytes=2944 sha256=a0b64b94ca4e98ab7b5f07e5a7282d3623065975394ae08df6d2b1a33736729d
+artifact: postfiatd-1.0.9-linux-arm64.tar.gz bytes=2944 sha256=4f0434fa368d80637f9d81e507cb394804a9a3bae804579ccad0cf6b5283736f
+artifact: postfiatd-1.0.9-manifest-checksums.txt bytes=480 sha256=ee84f0945fc513710e79eefaef48b0770970df0b1be595fb8e7ea6559b390ba2
+key-A keygen:
+tool: sig_tool (ML-DSA-65, dilithium reference, deterministic)
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+keygen: OK
+sizes_bytes: public_key=1952 secret_key=4032
+public_key sha256 = a1e99b4424a1859ce5d6a4087966dd9788862c414d8d6bf7a5e515cb6c20453b
+secret_key sha256 = 96b26765b9ca8ebaa3dde5f529ad6e6d6c659f1ebd1f22e1f7aa7515443c0c26
+key-A id: a1e99b4424a1859c (first 16 hex of sha256(public key))
+manifest v1: version=1 prev=null signer=key-A sha256=ec01c51b88d979bb596e671cfdadb5c74efea76fae7a0e521d0528a957c35296
+manifest v1 signature:
+tool: sig_tool (ML-DSA-65, dilithium reference, deterministic)
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+sign: OK
+signature_bytes: 3309
+signature sha256 = 3af6b2a05af513fe8a1b6f7fd606e4bd572419df1a463fb546dd30049d701850
+check: v1 signature verifies under key A                    PASS
+compromise: key A revoked; revocation set = {key-A}
+key-B keygen:
+tool: sig_tool (ML-DSA-65, dilithium reference, deterministic)
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+keygen: OK
+sizes_bytes: public_key=1952 secret_key=4032
+public_key sha256 = 132d493ab848f0677c8efa8bafd0b08d326e99c5d7d4afc2c5473be1044c8e91
+secret_key sha256 = cd9073c6e5e04adb00e0186d14b551f393473f517879e72403976f9c2fdfdf99
+key-B id: 132d493ab848f067 (first 16 hex of sha256(public key))
+check: rotation key differs from compromised key            PASS
+manifest v2: version=2 prev=ec01c51b88d979bb596e671cfdadb5c74efea76fae7a0e521d0528a957c35296 signer=key-B sha256=a39cebf8301ab90b2e4d20695b0c06370531590290021494e50c656e76d2d919
+manifest v2 signature:
+tool: sig_tool (ML-DSA-65, dilithium reference, deterministic)
+commit: d35ba3fe5449bee3e6d43e1f296c3ca818bd36be
+sign: OK
+signature_bytes: 3309
+signature sha256 = 6aba6c7b9cd26af0492873cee40c0a79aad08ea322b376cf637351418af38f0d
+check: v2 signature verifies under key B                    PASS
+check: v1 crypto still verifies under revoked key A (expected) PASS
+check: v1 rejected by revocation policy (signer key-A revoked) PASS
+check: v1 replay rejected (version 1 < current 2)           PASS
+check: tampered v2 fails signature verification             PASS
+check: v2 with broken prev-hash chain fails chain check     PASS
+check: v2 fails verification under the wrong public key (key A) PASS
+check: v2.prev_manifest_sha256 == sha256(manifest v1)       PASS
+check: versions increment by exactly 1 (1 -> 2)             PASS
+check: artifact digests unchanged across rotation           PASS
+drill: summary: 12 PASS, 0 FAIL
+drill: ALL CHECKS PASSED

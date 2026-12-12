@@ -1,0 +1,21 @@
+two-run comparison: run 2 vs run 3 (both sh run_all.sh --verify-digests, neutral path)
+run 2 transcript: run_all_run2.log (run_id 20261211T234139Z-13306)
+run 3 transcript: run_all_run3.log (run_id 20261212T000144Z-16613)
+
+deterministic outputs (must be byte-identical):
+  kat_check.log: IDENTICAL (sha256 369da526db93cff3dc90e7ed551b71171f1385d80a150c87a3076155e7cccf6a)
+  drill.log: IDENTICAL (sha256 0f5ad3702388c66715eabcb56086d01b4a24c21019e3ed179632bff9b398cbd6)
+  drill-manifest-v1.json: IDENTICAL (sha256 ec01c51b88d979bb596e671cfdadb5c74efea76fae7a0e521d0528a957c35296)
+  drill-manifest-v2.json: IDENTICAL (sha256 a39cebf8301ab90b2e4d20695b0c06370531590290021494e50c656e76d2d919)
+  sizes_table.txt: IDENTICAL (sha256 ac1507b3117d75a63efab74b6e77251ba3a33224d26a9c8d4ca0ba74668e8a0f)
+
+timing logs (NOT compared byte-for-byte by design; medians are machine-specific):
+  benchmark_ref.log run2 vs run3 medians:
+    ML-DSA-65: see release-signing-report.md (filled from the shipped benchmark logs)
+    ML-DSA-87: see release-signing-report.md (filled from the shipped benchmark logs)
+    SLH-DSA-SHAKE-128s: see release-signing-report.md (filled from the shipped benchmark logs)
+    SLH-DSA-SHAKE-256s: see release-signing-report.md (filled from the shipped benchmark logs)
+  benchmark_liboqs.log: same treatment.
+  environment.txt: machine-specific by design, excluded from SHA256SUMS.
+
+transcripts run_all_run2.log / run_all_run3.log differ in run_id, start timestamp, and parallel CMake build-output ordering and progress percentages (benchmark timing rows are written to the separate benchmark log files, not to these transcripts); both show the same outcomes: committed-digest verification, fresh-digest verification, structural checks, and the negative tamper test all pass; both reach ALL HARNESSES PASSED.
