@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postfiatd Release-Signing Assessment — ML-DSA vs SLH-DSA</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         max-width: 860px; margin: 2em auto; padding: 0 1em;
+         line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.25em; margin-top: 1.6em; }
+  table { border-collapse: collapse; margin: 0.8em 0; }
+  th, td { border: 1px solid #bbb; padding: 0.35em 0.6em; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  code { background: #f0f0f0; padding: 0.1em 0.3em; border-radius: 3px; }
+  pre { background: #f0f0f0; padding: 0.8em; overflow-x: auto; }
+  .rec { background: #eef6ee; border-left: 4px solid #2a7a2a;
+         padding: 0.8em 1em; margin: 1em 0; }
+  .warn { background: #fdf3e7; border-left: 4px solid #b26a00;
+          padding: 0.8em 1em; margin: 1em 0; }
+</style>
+</head>
+<body>
+<h1>Postfiatd Release-Signing Assessment</h1>
+<p><strong>ML-DSA vs SLH-DSA for signing release artifacts</strong> —
+binaries, manifests, and update metadata: measured medians, sizes,
+KAT verification, and a rotation/revocation drill.</p>
+
+<div class="rec">
+<strong>Summary.</strong> ML-DSA-65 has the smallest category-3
+signature measured (3,309 bytes) and the fastest verification
+(median 223.816 µs reference); ML-DSA-87 has the smallest
+category-5 signature (4,627 bytes). SLH-DSA-SHAKE-128s has the
+smallest public key (32 bytes); its signatures (7,856 bytes,
+category 1) are 2.37 times the size of ML-DSA-65 signatures
+(3,309 bytes, category 3), and its reference signing is roughly
+1950x slower than ML-DSA-65 signing. The SLH-DSA path is
+implemented and KAT-verified in this pack.
+</div>
+
+<p>Release manifests carry signatures, not public keys, and ML-DSA-65's
+3,309-byte signature is the smallest category-3 option measured; it
+also verifies fastest (median 223.816 µs reference).
+SLH-DSA's security rests on hash functions alone (no lattice
+assumption); SLH-DSA-SHAKE-128s signatures (category 1) are 2.37
+times the size of ML-DSA-65 signatures (category 3), and its
+reference signing median is roughly 1950 times ML-DSA-65's on this
+machine.</p>
+
+<h2>Current state</h2>
+<p>postfiatd testnet releases are currently published <strong>unsigned</strong>:
+the testnet workflow invokes the reusable build workflow, which builds
+and pushes the Docker images, and the release job creates a GitHub
+release with <code>gh release create</code>, with no
+signature, checksum, or digest step in any release workflow.
+Transaction signing is classical only (ed25519 / secp256k1), and no
+release-signing format exists in the pinned tree. Full evidence:
+<a href="release-signing-report.md">release-signing-report.md §1</a>.</p>
+
+<h2>Sizes (FIPS 204 Table 2 / FIPS 205 Table 2, confirmed by measurement)</h2>
+<table>
+<tr><th>Parameter set</th><th>Category</th><th>Public key</th><th>Secret key</th><th>Signature</th></tr>
+<tr><td>ML-DSA-65</td><td>3</td><td>1,952 B</td><td>4,032 B</td><td>3,309 B</td></tr>
+<tr><td>ML-DSA-87</td><td>5</td><td>2,592 B</td><td>4,896 B</td><td>4,627 B</td></tr>
+<tr><td>SLH-DSA-SHAKE-128s</td><td>1</td><td>32 B</td><td>64 B</td><td>7,856 B</td></tr>
+<tr><td>SLH-DSA-SHAKE-256s</td><td>5</td><td>64 B</td><td>128 B</td><td>29,792 B</td></tr>
+</table>
+
+<h2>Reference-implementation medians (64-byte message; microseconds)</h2>
+<table>
+<tr><th>Parameter set</th><th>Sign median (µs)</th><th>Verify median (µs)</th></tr>
+<tr><td>ML-DSA-65</td><td>837.236</td><td>223.816</td></tr>
+<tr><td>ML-DSA-87</td><td>940.606</td><td>362.319</td></tr>
+<tr><td>SLH-DSA-SHAKE-128s</td><td>1632668.344</td><td>1593.366</td></tr>
+<tr><td>SLH-DSA-SHAKE-256s</td><td>2446835.940</td><td>3350.383</td></tr>
+</table>
+<p>liboqs 0.16.0 medians and the full distributions (min / mean /
+median / p95 / max) are in the logs linked below.</p>
+
+<h2>Compromise drill</h2>
+<p>The compromise drill is a deterministic fixture with twelve
+checks: 12 PASS, 0 FAIL — rotation to a new key, revocation-policy
+comparison, replay version comparison, hash-chain comparison, and
+tamper rejection on the fixture manifests. See <a href="scripts/outputs/drill.log">drill.log</a>
+and the manifests
+<a href="scripts/outputs/drill-manifest-v1.json">v1</a> /
+<a href="scripts/outputs/drill-manifest-v2.json">v2</a>.</p>
+
+<div class="warn">
+<strong>liboqs is an integration library, not a production approval.</strong>
+Its own README does not recommend relying on it in a production
+environment. It is measured here as the maintained integration path,
+not as an endorsement for production use.
+</div>
+
+<h2>Documents</h2>
+<ul>
+<li><a href="release-signing-report.md">release-signing-report.md</a> — full assessment</li>
+<li><a href="claim-evidence-index.md">claim-evidence-index.md</a> — every claim with its evidence</li>
+<li><a href="PERMALINKS.md">PERMALINKS.md</a> — pinned source permalinks</li>
+<li><a href="fresh-clone-repro.md">fresh-clone-repro.md</a> — reproduce from a clean checkout</li>
+</ul>
+
+<h2>Logs (unedited)</h2>
+<ul>
+<li><a href="scripts/outputs/benchmark_ref.log">benchmark_ref.log</a></li>
+<li><a href="scripts/outputs/benchmark_liboqs.log">benchmark_liboqs.log</a></li>
+<li><a href="scripts/outputs/kat_check.log">kat_check.log</a></li>
+<li><a href="scripts/outputs/drill.log">drill.log</a></li>
+<li><a href="scripts/outputs/sizes_table.txt">sizes_table.txt</a></li>
+<li><a href="scripts/outputs/SHA256SUMS">SHA256SUMS</a> (deterministic-log digests)</li>
+<li><a href="scripts/outputs/environment.txt">environment.txt</a></li>
+</ul>
+
+<h2>Reproduce</h2>
+<pre>cd scripts
+sh run_all.sh --verify-digests</pre>
+<p>Expected: exit code 0, final line
+<code>run_all: ALL HARNESSES PASSED</code>.</p>
+
+<h2>Pinned sources</h2>
+<ul>
+<li>postfiatd <code>0085a1ff885d6a446369cf73a4430f75af22be55</code></li>
+<li>dilithium <code>d35ba3fe5449bee3e6d43e1f296c3ca818bd36be</code></li>
+<li>liboqs 0.16.0 (<code>5a1a854b0dc9f2141bdc771c555ee60c37950183</code>)</li>
+<li>sphincsplus <code>bas/fips205</code> (<code>ef36d20ff3588324ad69f844507b8217f008f35a</code>)</li>
+<li>FIPS 204 SHA-256 <code>57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b</code></li>
+<li>FIPS 205 SHA-256 <code>8ef34228276f3386d23cb0da8c14592b8cfb0db3358016bba64df7a004f8d13d</code></li>
+</ul>
+</body>
+</html>

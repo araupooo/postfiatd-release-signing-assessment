@@ -1,0 +1,5 @@
+# Build products and working files (never committed).
+scripts/bin/
+scripts/drill-work/
+scripts/kat-work/
+scripts/vendor/
