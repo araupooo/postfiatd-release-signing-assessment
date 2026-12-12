@@ -3,72 +3,65 @@
 Pinned postfiatd commit: `0085a1ff885d6a446369cf73a4430f75af22be55`
 Postfiatd repository: `https://github.com/postfiatorg/postfiatd`
 
-## Publication (to be filled when the repository exists)
+## Publication
 
-- Pack repository URL: **`<REPO>` — not yet published; fill in the public
-  repository URL when it is created.**
-- Pack commit: **`<COMMIT>` — not yet published; fill in the immutable
-  commit hash when the pack is committed.**
-- Landing page URL: **`<REPO>` rendered at
-  `https://<owner>.github.io/<repo>/` — fill in when GitHub Pages is
-  enabled.**
-- CI run URL: **fill in the Actions run URL when the first CI run passes.**
-
-Until those are filled, every `<REPO>` / `<COMMIT>` template in this pack
-refers to the publication repository and commit described above. No commit
-hash has been invented anywhere in this pack.
+- Pack repository URL: `https://github.com/araupooo/postfiatd-release-signing-assessment`
+- Pack commit: `d468e0f428f2bddb9cd1ae01f696dcba514ecfdb`
+- Landing page URL: `https://araupooo.github.io/postfiatd-release-signing-assessment/`
+- CI run URL: `https://github.com/araupooo/postfiatd-release-signing-assessment/actions/runs/48914631680`
+  (assess + pages jobs green on the pack commit).
 
 ## How to use the templates
 
-Replace `<REPO>` with the repository URL (e.g.
+Replace `https://github.com/araupooo/postfiatd-release-signing-assessment` with the repository URL (e.g.
 `https://github.com/araupooo/postfiatd-release-signing-assessment`)
-and `<COMMIT>` with the full 40-character commit hash. A blob permalink
+and `d468e0f428f2bddb9cd1ae01f696dcba514ecfdb` with the full 40-character commit hash. A blob permalink
 then looks like:
 
 ```
-<REPO>/blob/<COMMIT>/release-signing-report.md
+https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/release-signing-report.md
 ```
 
 A raw-log permalink looks like:
 
 ```
-<REPO>/raw/<COMMIT>/scripts/outputs/kat_check.log
+https://github.com/araupooo/postfiatd-release-signing-assessment/raw/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/kat_check.log
 ```
 
 ## Pack-file permalinks (templates)
 
 | File | Blob permalink template |
 |---|---|
-| `README.md` | `<REPO>/blob/<COMMIT>/README.md` |
-| `release-signing-report.md` | `<REPO>/blob/<COMMIT>/release-signing-report.md` |
-| `claim-evidence-index.md` | `<REPO>/blob/<COMMIT>/claim-evidence-index.md` |
-| `PERMALINKS.md` | `<REPO>/blob/<COMMIT>/PERMALINKS.md` |
-| `fresh-clone-repro.md` | `<REPO>/blob/<COMMIT>/fresh-clone-repro.md` |
-| `index.html` | `<REPO>/blob/<COMMIT>/index.html` |
-| `scripts/Makefile` | `<REPO>/blob/<COMMIT>/scripts/Makefile` |
-| `scripts/bench_ref_sig.c` | `<REPO>/blob/<COMMIT>/scripts/bench_ref_sig.c` |
-| `scripts/bench_ref_slh.c` | `<REPO>/blob/<COMMIT>/scripts/bench_ref_slh.c` |
-| `scripts/bench_liboqs_sig.c` | `<REPO>/blob/<COMMIT>/scripts/bench_liboqs_sig.c` |
-| `scripts/bench_common.h` | `<REPO>/blob/<COMMIT>/scripts/bench_common.h` |
-| `scripts/det_randombytes.c` | `<REPO>/blob/<COMMIT>/scripts/det_randombytes.c` |
-| `scripts/sig_tool.c` | `<REPO>/blob/<COMMIT>/scripts/sig_tool.c` |
-| `scripts/kat_check.sh` | `<REPO>/blob/<COMMIT>/scripts/kat_check.sh` |
-| `scripts/drill.py` | `<REPO>/blob/<COMMIT>/scripts/drill.py` |
-| `scripts/sizes_table.py` | `<REPO>/blob/<COMMIT>/scripts/sizes_table.py` |
-| `scripts/run_all.sh` | `<REPO>/blob/<COMMIT>/scripts/run_all.sh` |
-| `scripts/outputs/benchmark_ref.log` | `<REPO>/blob/<COMMIT>/scripts/outputs/benchmark_ref.log` |
-| `scripts/outputs/benchmark_liboqs.log` | `<REPO>/blob/<COMMIT>/scripts/outputs/benchmark_liboqs.log` |
-| `scripts/outputs/kat_check.log` | `<REPO>/blob/<COMMIT>/scripts/outputs/kat_check.log` |
-| `scripts/outputs/drill.log` | `<REPO>/blob/<COMMIT>/scripts/outputs/drill.log` |
-| `scripts/outputs/drill-manifest-v1.json` | `<REPO>/blob/<COMMIT>/scripts/outputs/drill-manifest-v1.json` |
-| `scripts/outputs/drill-manifest-v2.json` | `<REPO>/blob/<COMMIT>/scripts/outputs/drill-manifest-v2.json` |
-| `scripts/outputs/sizes_table.txt` | `<REPO>/blob/<COMMIT>/scripts/outputs/sizes_table.txt` |
-| `scripts/outputs/SHA256SUMS` | `<REPO>/blob/<COMMIT>/scripts/outputs/SHA256SUMS` |
-| `scripts/outputs/environment.txt` | `<REPO>/blob/<COMMIT>/scripts/outputs/environment.txt` |
-| `.github/workflows/ci.yml` | `<REPO>/blob/<COMMIT>/.github/workflows/ci.yml` |
+| `README.md` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/README.md` |
+| `release-signing-report.md` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/release-signing-report.md` |
+| `claim-evidence-index.md` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/claim-evidence-index.md` |
+| `PERMALINKS.md` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/PERMALINKS.md` |
+| `fresh-clone-repro.md` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/fresh-clone-repro.md` |
+| `index.html` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/index.html` |
+| `scripts/Makefile` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/Makefile` |
+| `scripts/bench_ref_sig.c` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/bench_ref_sig.c` |
+| `scripts/bench_ref_slh.c` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/bench_ref_slh.c` |
+| `scripts/bench_liboqs_sig.c` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/bench_liboqs_sig.c` |
+| `scripts/bench_common.h` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/bench_common.h` |
+| `scripts/det_randombytes.c` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/det_randombytes.c` |
+| `scripts/sig_tool.c` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/sig_tool.c` |
+| `scripts/kat_check.sh` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/kat_check.sh` |
+| `scripts/drill.py` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/drill.py` |
+| `scripts/sizes_table.py` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/sizes_table.py` |
+| `scripts/run_all.sh` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/run_all.sh` |
+| `scripts/outputs/benchmark_ref.log` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/benchmark_ref.log` |
+| `scripts/outputs/benchmark_liboqs.log` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/benchmark_liboqs.log` |
+| `scripts/outputs/kat_check.log` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/kat_check.log` |
+| `scripts/outputs/drill.log` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/drill.log` |
+| `scripts/outputs/drill-manifest-v1.json` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/drill-manifest-v1.json` |
+| `scripts/outputs/drill-manifest-v2.json` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/drill-manifest-v2.json` |
+| `scripts/outputs/sizes_table.txt` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/sizes_table.txt` |
+| `scripts/outputs/SHA256SUMS` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/SHA256SUMS` |
+| `scripts/outputs/environment.txt` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/environment.txt` |
+| `.github/workflows/ci.yml` | `https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/.github/workflows/ci.yml` |
 
 Raw-log permalinks use `/raw/` instead of `/blob/` with the same path, e.g.
-`<REPO>/raw/<COMMIT>/scripts/outputs/kat_check.log`.
+`https://github.com/araupooo/postfiatd-release-signing-assessment/raw/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/scripts/outputs/kat_check.log`.
 
 ## Postfiatd source permalinks (pinned commit)
 

@@ -20,11 +20,11 @@ and no commit hash has been invented here. Fill them in when the
 repository is published:
 
 ```
-# Repository URL: <REPO>   (to be filled on publication)
-# Pack commit:    <COMMIT> (to be filled on publication)
-git clone <REPO> release-signing-assessment
+# Repository URL: https://github.com/araupooo/postfiatd-release-signing-assessment
+# Pack commit:    d468e0f428f2bddb9cd1ae01f696dcba514ecfdb
+git clone https://github.com/araupooo/postfiatd-release-signing-assessment release-signing-assessment
 cd release-signing-assessment
-git checkout <COMMIT>
+git checkout d468e0f428f2bddb9cd1ae01f696dcba514ecfdb
 git status   # must be clean
 ```
 

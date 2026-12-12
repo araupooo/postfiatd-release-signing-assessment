@@ -4,7 +4,7 @@ Each claim introduced by this pack, with the evidence that supports
 it. Claims already established by earlier packs (for example the
 lattice-benchmark pack's ML-KEM measurements) are not repeated here.
 `PERMALINKS.md` gives the blob-permalink template for every file
-(`<REPO>/blob/<COMMIT>/…`).
+(`https://github.com/araupooo/postfiatd-release-signing-assessment/blob/d468e0f428f2bddb9cd1ae01f696dcba514ecfdb/…`).
 
 ## Size claims (FIPS tables, confirmed by measurement)
 
